@@ -4,6 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LOS GRANDES | Presskit Oficial</title>
+    <meta name="description" content="Presskit oficial de Proyecto Los Grandes: El Grande, An'Gelo y Daxiklez. DJs y productores de techno y tech house desde Chihuahua. Releases originales, sets en video y booking.">
+    <link rel="canonical" href="https://proyecto-los-grandes-epk.vercel.app/">
+
+    <!-- Open Graph (WhatsApp, Messenger, Facebook, Telegram, LinkedIn, Discord) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Proyecto Los Grandes">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:url" content="https://proyecto-los-grandes-epk.vercel.app/">
+    <meta property="og:title" content="Proyecto Los Grandes | Presskit Oficial">
+    <meta property="og:description" content="El Grande · An'Gelo · Daxiklez. Techno y tech house desde Chihuahua. Escucha Kronos Clock, mira los sets y contrata al proyecto.">
+    <meta property="og:image" content="https://proyecto-los-grandes-epk.vercel.app/assets/img/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://proyecto-los-grandes-epk.vercel.app/assets/img/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Grande, An'Gelo y Daxiklez junto al logo de Proyecto Los Grandes">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Proyecto Los Grandes | Presskit Oficial">
+    <meta name="twitter:description" content="El Grande · An'Gelo · Daxiklez. Techno y tech house desde Chihuahua. Escucha Kronos Clock, mira los sets y contrata al proyecto.">
+    <meta name="twitter:image" content="https://proyecto-los-grandes-epk.vercel.app/assets/img/og-image.jpg">
+    <meta name="twitter:image:alt" content="El Grande, An'Gelo y Daxiklez junto al logo de Proyecto Los Grandes">
+
+    <!-- Datos estructurados para buscadores -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "Proyecto Los Grandes",
+        "url": "https://proyecto-los-grandes-epk.vercel.app/",
+        "image": "https://proyecto-los-grandes-epk.vercel.app/assets/img/og-image.jpg",
+        "logo": "https://proyecto-los-grandes-epk.vercel.app/assets/img/favicon-192.png",
+        "genre": ["Techno", "Tech House", "Melodic Techno"],
+        "foundingDate": "2021",
+        "foundingLocation": { "@type": "Place", "name": "Chihuahua, México" },
+        "member": [
+            { "@type": "Person", "name": "El Grande" },
+            { "@type": "Person", "name": "An'Gelo" },
+            { "@type": "Person", "name": "Daxiklez" }
+        ],
+        "sameAs": [
+            "https://soundcloud.com/proy-losgdes",
+            "https://www.instagram.com/losgrandescuu/"
+        ],
+        "track": [
+            { "@type": "MusicRecording", "name": "Kronos Clock", "url": "https://soundcloud.com/proy-losgdes/kronos-clock", "duration": "PT4M51S" },
+            { "@type": "MusicRecording", "name": "Proy Los Gdes", "url": "https://soundcloud.com/proy-losgdes/proy-los-gdes", "duration": "PT2M25S" }
+        ]
+    }
+    </script>
+
+    <!-- Favicon: logo Proyecto Los Grandes -->
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0a">
     
     <!-- Archivo CSS externo -->
     <link rel="stylesheet" href="styles.css">
@@ -12,7 +70,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    
+
+    <!-- Animación: GSAP + ScrollTrigger + Lenis (smooth scroll) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
     <!-- Tailwind Config -->
     <script>
         tailwind.config = {
@@ -37,57 +100,101 @@
 </head>
 <body class="font-inter antialiased bg-noise">
 
+    <!-- Barra de progreso de scroll -->
+    <div id="scroll-progress" class="fixed top-0 left-0 w-full h-1 bg-brand-red z-[60]"></div>
+
     <!-- Navbar -->
     <nav class="fixed w-full z-50 mix-blend-difference top-0 left-0 p-6 flex justify-between items-center">
         <a href="#" class="block">
-            <img src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772638847/Grandes_y74igc.svg" 
-                 alt="Los Grandes Logo" 
+            <img src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772638847/Grandes_y74igc.svg"
+                 alt="Los Grandes Logo"
                  class="h-16 md:h-20 w-auto drop-shadow-lg">
         </a>
         <div class="hidden md:flex space-x-6 text-sm font-bold tracking-widest uppercase">
             <a href="#bio" class="hover:text-brand-red transition-colors">Bio</a>
+            <a href="#releases" class="hover:text-brand-red transition-colors">Releases</a>
+            <a href="#videos" class="hover:text-brand-red transition-colors">Videos</a>
+            <a href="#temporada" class="hover:text-brand-red transition-colors">2026</a>
             <a href="#djs" class="hover:text-brand-red transition-colors">DJs</a>
             <a href="#highlights" class="hover:text-brand-red transition-colors">Highlights</a>
-            <a href="#sets" class="hover:text-brand-red transition-colors">Live Sets</a>
             <a href="#galeria" class="hover:text-brand-red transition-colors">Galería</a>
-            <a href="#contact" class="hover:text-brand-red transition-colors">Contacto</a>
+            <a href="#contact" class="hover:text-brand-red transition-colors">Booking</a>
         </div>
     </nav>
 
-    <!-- HERO SECTION (CSS Parallax) -->
-    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-brand-dark">
-        <!-- Background Image with Responsive URLs -->
+    <!-- HERO SECTION (Video + GSAP Parallax) -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden bg-brand-dark">
+        <!-- Background: montaje de 5 clips de 5s (los tres juntos · El Grande · An'Gelo · Daxiklez · los tres en VLD) -->
         <div class="absolute inset-0 z-0">
-            <div class="w-full h-full bg-fixed bg-cover bw-filter opacity-60 
-                        bg-center bg-[url('https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772642137/ChatGPT_Image_4_mar_2026_10_35_19_eabegp.png')] 
-                        md:bg-top md:bg-[url('https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772640219/ChatGPT_Image_4_mar_2026_10_02_54_xchtzq.png')]">
+            <div id="hero-media" class="absolute -inset-x-0 -inset-y-[10%]">
+                <video id="hero-video" class="absolute inset-0 w-full h-full object-cover opacity-70"
+                       src="assets/video/hero-loop.mp4" poster="assets/video/hero-loop.jpg"
+                       muted loop playsinline autoplay preload="auto"></video>
             </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/70 via-brand-dark/30 to-brand-dark"></div>
+            <div class="absolute inset-0 bg-brand-red/20 mix-blend-multiply"></div>
         </div>
-        
+
         <!-- Crosses Decor -->
-        <div class="absolute top-20 left-10 text-white opacity-50 font-mono leading-none tracking-widest text-xl z-10 reveal">
+        <div class="absolute top-28 left-10 text-white opacity-50 font-mono leading-none tracking-widest text-xl z-10" data-speed="-0.6">
             + + + +<br>+ + + +<br>+ + + +
         </div>
 
-        <div class="relative z-10 text-center flex flex-col items-center mt-20">
-            <h2 class="font-bebas text-2xl md:text-4xl tracking-[0.3em] text-white mb-2 reveal">DJ / PRODUCERS</h2>
-            <h1 class="font-bebas text-7xl md:text-[12rem] leading-none tracking-tight text-white m-0 drop-shadow-2xl reveal delay-100">
+        <div id="hero-content" class="relative z-10 text-center flex flex-col items-center mt-20 px-4">
+            <h2 class="hero-kicker font-bebas text-2xl md:text-4xl tracking-[0.3em] text-white mb-2">DJ / PRODUCERS · EL GRANDE · AN'GELO · DAXIKLEZ</h2>
+            <h1 id="hero-title" class="font-bebas text-7xl md:text-[12rem] leading-none tracking-tight text-white m-0 drop-shadow-2xl">
                 PROYECTO LOS GRANDES
             </h1>
-            
-            <div class="mt-8 bg-brand-red skew-box px-8 py-3 inline-block shadow-2xl reveal delay-200">
+
+            <div class="hero-tag mt-8 bg-brand-red skew-box px-8 py-3 inline-block shadow-2xl">
                 <p class="font-bebas text-2xl md:text-4xl text-brand-dark skew-text tracking-wider">
                     "CREANDO EXPERIENCIAS INOLVIDABLES EN LA PISTA"
                 </p>
             </div>
+
+            <a href="#releases" class="hero-release group mt-8 inline-flex items-center gap-3 border border-white/30 backdrop-blur-sm bg-black/30 px-5 py-2 hover:border-brand-red transition-colors">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+                </span>
+                <span class="font-inter text-[11px] font-bold tracking-[0.25em] uppercase">Nuevo release · <span class="text-brand-red group-hover:text-white transition-colors">Kronos Clock</span></span>
+            </a>
         </div>
-        
+
         <!-- Bottom element -->
-        <div class="absolute bottom-10 right-10 text-right z-10 hidden md:block reveal delay-200">
-            <p class="font-inter text-xs text-brand-red font-bold tracking-widest uppercase">TECHNO // TECH HOUSE // DEEP HOUSE</p>
+        <div class="hero-bottom absolute bottom-10 right-10 text-right z-10 hidden md:block">
+            <p class="font-inter text-xs text-brand-red font-bold tracking-widest uppercase">TECHNO // TECH HOUSE // MELODIC TECHNO</p>
             <p class="font-bebas text-3xl text-white">XCH INTERNATIONAL / LOCAL XIII</p>
         </div>
+
+        <!-- Scroll cue -->
+        <div class="hero-bottom absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[10px] font-bold tracking-[0.3em] uppercase text-white/60">
+            Scroll
+            <span class="block w-px h-10 bg-gradient-to-b from-brand-red to-transparent animate-pulse"></span>
+        </div>
     </section>
+
+    <!-- TICKER 2026 -->
+    <div class="relative z-30 bg-brand-red text-brand-dark py-3 overflow-hidden border-y-2 border-brand-dark -rotate-1 scale-[1.03] -mt-4">
+        <div id="marquee" class="marquee-track font-bebas text-3xl md:text-4xl tracking-wider whitespace-nowrap">
+            <div class="flex shrink-0 items-center gap-8 pr-8">
+                <span>KRONOS CLOCK — OUT NOW</span><span>✦</span>
+                <span>PROY LOS GDES</span><span>✦</span>
+                <span>VIVA LA DANCE 1ER ANIVERSARIO · CINEMEX</span><span>✦</span>
+                <span>ZULU · UNA NOCHE EN FAMILIA · 24.10.26</span><span>✦</span>
+                <span>PANORAMA AZOTEA · 15.11.26</span><span>✦</span>
+                <span>VLD THE CITY T2 · EP. 2</span><span>✦</span>
+            </div>
+            <div class="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">
+                <span>KRONOS CLOCK — OUT NOW</span><span>✦</span>
+                <span>PROY LOS GDES</span><span>✦</span>
+                <span>VIVA LA DANCE 1ER ANIVERSARIO · CINEMEX</span><span>✦</span>
+                <span>ZULU · UNA NOCHE EN FAMILIA · 24.10.26</span><span>✦</span>
+                <span>PANORAMA AZOTEA · 15.11.26</span><span>✦</span>
+                <span>VLD THE CITY T2 · EP. 2</span><span>✦</span>
+            </div>
+        </div>
+    </div>
 
     <!-- BIOGRAPHY SECTION -->
     <section id="bio" class="relative bg-brand-dark py-24 torn-paper-top z-20">
@@ -95,10 +202,10 @@
             
             <div class="relative reveal">
                 <div class="absolute -inset-4 bg-brand-red skew-box opacity-20 transform transition-transform duration-700 hover:scale-105"></div>
-                <img src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772653198/TheBigsSesh1_7_vsbcug.jpg" 
-                     alt="[Los Grandes]" 
+                <img src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772640219/ChatGPT_Image_4_mar_2026_10_02_54_xchtzq.png"
+                     alt="El Grande, An'Gelo y Daxiklez - Proyecto Los Grandes"
                      class="relative z-10 w-full bw-filter border-l-8 border-brand-red">
-                <div class="absolute -bottom-8 -right-8 bg-brand-red w-48 h-48 z-0 hidden md:block"></div>
+                <div class="absolute -bottom-8 -right-8 bg-brand-red w-48 h-48 z-0 hidden md:block" data-speed="0.4"></div>
             </div>
 
             <div class="relative z-10 reveal delay-100">
@@ -117,12 +224,303 @@
                     <p>
                         Actualmente, han ingresado al mundo de la producción musical y han formado un equipo sólido bajo el sello <span class="text-brand-red font-bold">Local XIII</span> y <span class="text-brand-red font-bold">XCH International</span>.
                     </p>
+                    <p>
+                        Hoy <strong class="text-white">Proyecto Los Grandes</strong> es un frente de tres: <strong class="text-white">El Grande, An'Gelo y Daxiklez</strong> comparten cabina, producción y escenario. En 2026 lanzaron sus primeras producciones originales, <span class="text-brand-red font-bold">"Kronos Clock"</span> y <span class="text-brand-red font-bold">"Proy Los Gdes"</span>, y se presentaron juntos en Viva La Dance, Zulu y Panorama Azotea.
+                    </p>
                 </div>
-                
+
+                <!-- Contadores -->
+                <div class="mt-10 grid grid-cols-4 gap-4 border-t border-white/10 pt-6">
+                    <div>
+                        <p class="font-bebas text-5xl md:text-6xl leading-none text-white"><span data-count="2021">2021</span></p>
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mt-1">Desde</p>
+                    </div>
+                    <div>
+                        <p class="font-bebas text-5xl md:text-6xl leading-none text-brand-red"><span data-count="3">3</span></p>
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mt-1">DJs / Productores</p>
+                    </div>
+                    <div>
+                        <p class="font-bebas text-5xl md:text-6xl leading-none text-white"><span data-count="2">2</span></p>
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mt-1">Releases originales</p>
+                    </div>
+                    <div>
+                        <p class="font-bebas text-5xl md:text-6xl leading-none text-white"><span data-count="15">15</span>+</p>
+                        <p class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mt-1">Venues</p>
+                    </div>
+                </div>
+
                 <div class="mt-8 font-mono text-brand-red tracking-widest">
                     + + + + + + + + +
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- RELEASES SECTION -->
+    <section id="releases" class="relative bg-white text-brand-dark py-24 md:py-32 torn-paper-white-top z-[21] overflow-hidden">
+        <!-- Texto gigante de fondo con parallax -->
+        <div class="pointer-events-none absolute top-10 -left-10 font-bebas text-[28vw] leading-none text-brand-dark/[0.04] whitespace-nowrap select-none" data-speed="-0.3" aria-hidden="true">ORIGINALS</div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+                <div>
+                    <div class="inline-block bg-brand-red text-white font-bebas text-xl px-3 py-1 mb-4 tracking-widest skew-box">
+                        <span class="skew-text block">PRODUCCIÓN PROPIA · MARCA LOS GRANDES</span>
+                    </div>
+                    <h2 class="font-bebas text-7xl md:text-9xl leading-none">RELEASES</h2>
+                </div>
+                <p class="max-w-md text-gray-600 text-sm md:text-base leading-relaxed">
+                    Las dos primeras producciones originales de Proyecto Los Grandes, hechas a seis manos por El Grande, An'Gelo y Daxiklez. Disponibles en SoundCloud desde el <strong class="text-brand-dark">21.09.2026</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-10">
+
+                <!-- Release 1: Kronos Clock -->
+                <article class="release reveal">
+                    <div class="relative aspect-square max-w-[520px] mx-auto lg:mx-0">
+                        <!-- Funda -->
+                        <div class="absolute inset-0 w-[82%] bg-brand-dark overflow-hidden shadow-2xl z-10 flex flex-col justify-between p-6">
+                            <img src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1772642137/ChatGPT_Image_4_mar_2026_10_35_19_eabegp.png" alt="" class="absolute inset-0 w-full h-full object-cover object-top bw-filter opacity-40">
+                            <div class="absolute inset-0 bg-brand-red mix-blend-multiply opacity-70"></div>
+                            <div class="relative flex justify-between items-start text-white">
+                                <span class="font-mono text-xs tracking-widest">PLG-001</span>
+                                <span class="font-mono text-xs tracking-widest">4:51</span>
+                            </div>
+                            <div class="relative text-white">
+                                <p class="font-inter text-[10px] font-bold tracking-[0.3em] uppercase mb-1">Proyecto Los Grandes</p>
+                                <h3 class="font-bebas text-6xl md:text-7xl leading-[0.85]">KRONOS<br>CLOCK</h3>
+                            </div>
+                        </div>
+                        <!-- Vinilo -->
+                        <div class="vinyl-wrap absolute top-[4%] right-0 w-[78%] aspect-square z-0">
+                            <div class="vinyl relative w-full h-full">
+                                <div class="vinyl-label"><span class="font-bebas text-white text-sm md:text-base tracking-widest -translate-y-4">LOS GRANDES</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 max-w-[520px] mx-auto lg:mx-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="bg-brand-dark text-white text-[10px] font-bold tracking-widest uppercase px-2 py-1">Original</span>
+                            <span class="border border-brand-dark/20 text-[10px] font-bold tracking-widest uppercase px-2 py-1">21.09.2026</span>
+                            <span class="border border-brand-red text-brand-red text-[10px] font-bold tracking-widest uppercase px-2 py-1">Estreno en vivo · VLD Cinemex</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Estrenada en vivo en el 1er Aniversario de Viva La Dance, donde los tres la presentaron por primera vez frente a la pista.</p>
+                        <div class="bg-brand-gray">
+                            <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Kronos Clock - Proyecto Los Grandes" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2404975674&color=%23e60000&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Release 2: Proy Los Gdes -->
+                <article class="release reveal delay-200 lg:mt-24">
+                    <div class="relative aspect-square max-w-[520px] mx-auto lg:mx-0">
+                        <div class="absolute inset-0 w-[82%] bg-brand-dark overflow-hidden shadow-2xl z-10 flex flex-col justify-between p-6 border-4 border-brand-dark">
+                            <img src="https://res.cloudinary.com/dn4m0kr7j/image/upload/v1773105019/535394923_122164546580470044_4383645454554300008_n_go55ab.jpg" alt="" class="absolute inset-0 w-full h-full object-cover bw-filter opacity-50">
+                            <div class="relative flex justify-between items-start text-white">
+                                <span class="font-mono text-xs tracking-widest">PLG-002</span>
+                                <span class="font-mono text-xs tracking-widest">2:25</span>
+                            </div>
+                            <div class="relative">
+                                <p class="font-inter text-[10px] font-bold tracking-[0.3em] uppercase mb-1 text-white">Proyecto Los Grandes</p>
+                                <h3 class="font-bebas text-6xl md:text-7xl leading-[0.85] text-outline-red">PROY<br>LOS GDES</h3>
+                            </div>
+                        </div>
+                        <div class="vinyl-wrap absolute top-[4%] right-0 w-[78%] aspect-square z-0">
+                            <div class="vinyl relative w-full h-full">
+                                <div class="vinyl-label !bg-white"><span class="font-bebas text-brand-red text-sm md:text-base tracking-widest -translate-y-4">LOS GRANDES</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 max-w-[520px] mx-auto lg:mx-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="bg-brand-dark text-white text-[10px] font-bold tracking-widest uppercase px-2 py-1">Original</span>
+                            <span class="border border-brand-dark/20 text-[10px] font-bold tracking-widest uppercase px-2 py-1">21.09.2026</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">El track que lleva el nombre del proyecto: producción original de Proyecto Los Grandes.</p>
+                        <div class="bg-brand-gray">
+                            <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Proy Los Gdes - Proyecto Los Grandes" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2404976700&color=%23e60000&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-16 text-center reveal">
+                <a href="https://soundcloud.com/proy-losgdes" target="_blank" rel="noopener" class="inline-block bg-brand-dark text-white font-bebas text-2xl tracking-widest px-10 py-4 hover:bg-brand-red transition-colors skew-box">
+                    <span class="skew-text block">SEGUIR EN SOUNDCLOUD →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEOS SECTION -->
+    <section id="videos" class="relative bg-brand-dark py-24 md:py-32 torn-paper-top z-[22] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12 reveal">
+                <div>
+                    <div class="inline-block bg-brand-red text-white font-bebas text-xl px-3 py-1 mb-4 tracking-widest skew-box">
+                        <span class="skew-text block">LOS TRES EN CABINA</span>
+                    </div>
+                    <h2 class="font-bebas text-7xl md:text-9xl leading-none">EN VIDEO</h2>
+                </div>
+                <p class="max-w-md text-gray-400 text-sm leading-relaxed">
+                    Sets completos con <strong class="text-white">Viva La Dance · The City</strong>, el proyecto de Chihuahua que graba entrevistas y DJ sets a bordo de un vehículo recorriendo la ciudad.
+                </p>
+            </div>
+
+            <!-- Videos destacados (YouTube con carga diferida) -->
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-20">
+                <div class="lg:col-span-3 reveal">
+                    <div class="yt-facade group relative aspect-video bg-brand-gray overflow-hidden border border-white/10 cursor-pointer" data-yt="Xkc9qMsfpvs" data-title="Cinemex Los Grandes | Viva La Dance 1er Aniversario">
+                        <img src="https://i.ytimg.com/vi/Xkc9qMsfpvs/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Xkc9qMsfpvs/hqdefault.jpg'" alt="Los Grandes en el 1er Aniversario de Viva La Dance" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-brand-red flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-8 h-8 ml-1 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-5 md:p-6">
+                            <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red mb-1">Set completo · 02.10.2026 · Cinemex</p>
+                            <h3 class="font-bebas text-3xl md:text-5xl leading-none">VIVA LA DANCE · 1ER ANIVERSARIO</h3>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 mt-4 text-xs">
+                        <span class="text-gray-500 font-bold tracking-widest uppercase">Main lineup junto a Moreno MX · J. Maynez · El DJ Euro</span>
+                        <button class="yt-jump ml-auto border border-white/20 hover:border-brand-red hover:text-brand-red px-3 py-1 font-bold tracking-widest uppercase transition-colors" data-target="Xkc9qMsfpvs" data-start="2410">▶ Ir al min 40:10</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 reveal delay-200 flex flex-col">
+                    <div class="yt-facade group relative aspect-video bg-brand-gray overflow-hidden border border-white/10 cursor-pointer" data-yt="gMoZ_TYQrAo" data-title="Viva La Dance: The City T2 | EP. 2 | Los Grandes">
+                        <img src="https://i.ytimg.com/vi/gMoZ_TYQrAo/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/gMoZ_TYQrAo/hqdefault.jpg'" alt="Viva La Dance The City Episodio 2: Los Grandes" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-16 h-16 rounded-full bg-white/90 text-brand-red flex items-center justify-center shadow-2xl group-hover:bg-brand-red group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                                <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-5">
+                            <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red mb-1">Episodio · Temporada 2</p>
+                            <h3 class="font-bebas text-3xl leading-none">VLD THE CITY · EP. 2 · LOS GRANDES</h3>
+                        </div>
+                    </div>
+                    <div class="mt-6 border-l-4 border-brand-red pl-5 py-1">
+                        <p class="font-bebas text-2xl tracking-wider">ENTREVISTA + DJ SET EN MOVIMIENTO</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mt-1">Los Grandes protagonizaron el segundo episodio de la temporada: plática y set en vivo mientras el vehículo recorre las calles de Chihuahua.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reels (clips cortos en loop; click abre el video completo con audio) -->
+            <div class="flex items-end justify-between mb-6 reveal">
+                <h3 class="font-bebas text-4xl md:text-5xl">REELS <span class="text-brand-red">// EN VIVO</span></h3>
+                <span class="hidden md:inline text-[10px] text-gray-500 tracking-widest uppercase font-bold">Click para ver con audio</span>
+            </div>
+            <div id="reels-grid" class="grid grid-cols-2 md:grid-cols-4 grid-flow-row-dense gap-3 md:gap-4">
+                <!-- Javascript inyectará los reels aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPORADA 2026 (scroll horizontal fijado en desktop) -->
+    <section id="temporada" class="relative bg-brand-dark z-[23] overflow-hidden border-t border-white/5">
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            <span class="season-year font-bebas text-[45vw] leading-none text-outline select-none">2026</span>
+        </div>
+        <!-- Barra de progreso de la temporada -->
+        <div class="hidden lg:block absolute bottom-8 left-6 right-6 h-px bg-white/10 z-20">
+            <div id="season-progress" class="h-full bg-brand-red origin-left scale-x-0"></div>
+        </div>
+
+        <div id="season-track" class="relative z-10 flex flex-col lg:flex-row lg:w-max lg:items-center gap-16 lg:gap-0 py-24 lg:py-0">
+
+            <!-- Intro -->
+            <div class="season-panel lg:w-[45vw] shrink-0 px-6 lg:pl-16 lg:pr-10 reveal">
+                <div class="inline-block bg-brand-red text-white font-bebas text-xl px-3 py-1 mb-4 tracking-widest skew-box">
+                    <span class="skew-text block">TEMPORADA 2026</span>
+                </div>
+                <h2 class="font-bebas text-7xl md:text-[9rem] leading-[0.85]">TRES DJS.<br><span class="text-brand-red">UN SOLO</span><br>PROYECTO.</h2>
+                <p class="text-gray-400 mt-6 max-w-md text-sm md:text-base leading-relaxed">El año en que El Grande, An'Gelo y Daxiklez se presentaron como un solo frente: un episodio propio, dos releases, escenario en V y sesiones con invitados.</p>
+                <p class="hidden lg:flex items-center gap-3 mt-8 text-[10px] font-bold tracking-[0.3em] uppercase text-white/50">Sigue bajando <span class="inline-block w-12 h-px bg-brand-red"></span> →</p>
+            </div>
+
+            <!-- Abril: VLD EP.2 -->
+            <article class="season-panel lg:w-[38vw] shrink-0 px-6 lg:px-8 reveal">
+                <p class="font-bebas text-brand-red text-3xl tracking-wider">ABR · 2026</p>
+                <div class="relative aspect-video overflow-hidden my-4 border border-white/10">
+                    <img src="https://i.ytimg.com/vi/gMoZ_TYQrAo/hqdefault.jpg" alt="Viva La Dance EP. 2 Los Grandes" class="season-img absolute inset-0 w-full h-full object-cover scale-125">
+                </div>
+                <h3 class="font-bebas text-4xl md:text-5xl leading-none">VIVA LA DANCE · THE CITY</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">Episodio 2 de la temporada dedicado a Los Grandes: entrevista y DJ set grabados en movimiento por la ciudad.</p>
+            </article>
+
+            <!-- Agosto: Cabañas -->
+            <article class="season-panel lg:w-[34vw] shrink-0 px-6 lg:px-8 reveal">
+                <p class="font-bebas text-brand-red text-3xl tracking-wider">30 · AGO</p>
+                <div class="my-4 bg-brand-red text-brand-dark p-8 skew-box">
+                    <div class="skew-text grid grid-cols-2 gap-4">
+                        <div><p class="font-bebas text-7xl leading-none">9</p><p class="text-[10px] font-bold tracking-widest uppercase">Horas de música</p></div>
+                        <div><p class="font-bebas text-7xl leading-none">11</p><p class="text-[10px] font-bold tracking-widest uppercase">Actos locales</p></div>
+                    </div>
+                </div>
+                <h3 class="font-bebas text-4xl md:text-5xl leading-none">CABAÑAS EL ABUELO CHUMBER</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">Producción diurna de alberca y asador, de 10 AM a 7 PM, abierta a todo público, con un lineup local de once actos.</p>
+            </article>
+
+            <!-- Septiembre: Releases -->
+            <article class="season-panel lg:w-[34vw] shrink-0 px-6 lg:px-8 reveal">
+                <p class="font-bebas text-brand-red text-3xl tracking-wider">21 · SEP</p>
+                <a href="#releases" class="group block my-4 relative aspect-video bg-white overflow-hidden">
+                    <div class="absolute -right-10 top-1/2 -translate-y-1/2 w-[70%] aspect-square">
+                        <div class="vinyl relative w-full h-full group-hover:rotate-180 transition-transform duration-[2000ms]"><div class="vinyl-label"></div></div>
+                    </div>
+                    <div class="absolute left-6 top-1/2 -translate-y-1/2 text-brand-dark">
+                        <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red">Out now</p>
+                        <p class="font-bebas text-5xl leading-[0.9]">KRONOS<br>CLOCK</p>
+                        <p class="font-bebas text-2xl leading-none text-gray-500 mt-1">+ PROY LOS GDES</p>
+                    </div>
+                </a>
+                <h3 class="font-bebas text-4xl md:text-5xl leading-none">PRIMEROS RELEASES</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">Las dos primeras producciones originales del proyecto llegan a SoundCloud.</p>
+            </article>
+
+            <!-- Octubre: VLD Aniversario -->
+            <article class="season-panel lg:w-[40vw] shrink-0 px-6 lg:px-8 reveal">
+                <p class="font-bebas text-brand-red text-3xl tracking-wider">02 · OCT</p>
+                <div class="flex gap-3 my-4">
+                    <div class="relative w-1/2 aspect-[3/4] overflow-hidden border border-white/10">
+                        <video class="lazy-loop absolute inset-0 w-full h-full object-cover" data-src="assets/video/vld-1-preview.mp4" poster="assets/video/vld-1.jpg" muted loop playsinline preload="none"></video>
+                    </div>
+                    <div class="relative w-1/2 aspect-[3/4] overflow-hidden border border-white/10 mt-10">
+                        <video class="lazy-loop absolute inset-0 w-full h-full object-cover" data-src="assets/video/vld-4-preview.mp4" poster="assets/video/vld-4.jpg" muted loop playsinline preload="none"></video>
+                    </div>
+                </div>
+                <h3 class="font-bebas text-4xl md:text-5xl leading-none">VLD 1ER ANIVERSARIO · CINEMEX</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">Una sala de cine convertida en pista. Los Grandes en el main lineup junto a Moreno MX, J. Maynez y El DJ Euro, con el estreno en vivo de "Kronos Clock".</p>
+            </article>
+
+            <!-- Octubre: Zulu -->
+            <article class="season-panel lg:w-[42vw] shrink-0 px-6 lg:px-8 reveal">
+                <p class="font-bebas text-brand-red text-3xl tracking-wider">24 · OCT</p>
+                <div class="relative my-4 aspect-[4/3]">
+                    <img src="assets/img/flyer-zulu-familia.jpg" alt="Flyer Proyecto Los Grandes en Zulu: Una noche en familia" class="absolute left-0 top-0 w-[58%] shadow-2xl border border-white/10 -rotate-3 z-10">
+                    <img src="assets/img/flyer-zulu-241026.jpg" alt="Flyer Proyecto Los Grandes 24/10/26 Zulu" class="absolute right-0 bottom-0 w-[52%] shadow-2xl border border-brand-red rotate-3">
+                </div>
+                <h3 class="font-bebas text-4xl md:text-5xl leading-none">ZULU · UNA NOCHE EN FAMILIA</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">Producción propia en Zulu Cocktail &amp; Lounge: escenario en V con los nombres de los tres, iluminación y visuales. Sets de El Grande, An'Gelo y Daxiklez.</p>
+            </article>
+
+            <!-- Noviembre: Panorama -->
+            <article class="season-panel lg:w-[38vw] shrink-0 px-6 lg:pl-8 lg:pr-16 reveal">
+                <p class="font-bebas text-brand-red text-3xl tracking-wider">15 · NOV</p>
+                <div class="relative my-4 aspect-[4/3] overflow-hidden border border-white/10">
+                    <img src="assets/img/flyer-panorama-azotea.jpg" alt="Flyer Proyecto Los Grandes en Panorama Azotea" class="season-img absolute inset-0 w-full h-full object-cover object-[center_35%] scale-125">
+                </div>
+                <h3 class="font-bebas text-4xl md:text-5xl leading-none">PANORAMA AZOTEA</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">Sesión de domingo en rooftop, de 6 PM a 12 AM: open decks y sets de los tres, featuring Tota y Contreras.</p>
+            </article>
         </div>
     </section>
 
@@ -306,6 +704,8 @@
                             <li>• Zulu</li>
                             <li>• Patio Mamitas</li>
                             <li>• La Bodega</li>
+                            <li class="text-white">• Panorama Azotea</li>
+                            <li class="text-white">• Cinemex (Viva La Dance)</li>
                         </ul>
                         <ul class="space-y-2">
                             <li>• Beer Garden</li>
@@ -315,8 +715,19 @@
                             <li>• La Santa (Parral)</li>
                             <li>• Mazatlán / Sonora</li>
                             <li>• Festivales Varios</li>
+                            <li class="text-white">• Cabañas El Abuelo Chumber</li>
                         </ul>
                     </div>
+
+                    <!-- Prensa -->
+                    <a href="https://oem.com.mx/elheraldodechihuahua/gossip/alistan-dos-noches-de-musica-en-la-capital-con-diversos-djs-mezclas-electronicas-y-fiesta-de-disfraces-32719729" target="_blank" rel="noopener" class="group flex items-center justify-between gap-4 mb-12 -mt-4 border border-white/10 hover:border-brand-red bg-brand-dark/60 p-4 transition-colors">
+                        <div>
+                            <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red">Prensa</p>
+                            <p class="font-bebas text-2xl tracking-wider leading-tight">EL HERALDO DE CHIHUAHUA</p>
+                            <p class="text-xs text-gray-400">"Alistan dos noches de música en la capital con diversos DJs, mezclas electrónicas y fiesta de disfraces"</p>
+                        </div>
+                        <span class="text-2xl text-brand-red group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
 
                     <h3 class="font-bebas text-4xl mb-4 text-white border-b border-white/10 pb-4">TECHNICAL RIDER</h3>
                     
@@ -331,7 +742,7 @@
                             <li><span class="text-brand-red">CABINA:</span> Mesa estable libre de vibraciones (Altura estándar: 90cm - 100cm).</li>
                         </ul>
                         
-                        <p class="text-xs italic mt-2 opacity-70">* Para eventos de menor escala, el dúo cuenta con la flexibilidad de adaptarse a setups con Pioneer XDJ-XZ o similares previa negociación.</p>
+                        <p class="text-xs italic mt-2 opacity-70">* Para eventos de menor escala, el proyecto cuenta con la flexibilidad de adaptarse a setups con Pioneer XDJ-XZ o similares previa negociación.</p>
                     </div>
                     
                     <!-- Imágenes del Technical Rider (Layout de Cabina Real) -->
@@ -420,7 +831,12 @@
                     </h3>
                     
                     <!-- Contenedor vertical de audios (Se agregó id="audio-list") -->
-                    <div id="audio-list" class="flex flex-col gap-4 max-h-[400px] overflow-y-auto pr-2" style="scrollbar-width: thin; scrollbar-color: #e60000 #1a1a1a;">
+                    <div id="audio-list" data-lenis-prevent class="flex flex-col gap-4 max-h-[400px] overflow-y-auto pr-2" style="scrollbar-width: thin; scrollbar-color: #e60000 #1a1a1a;">
+
+                        <!-- Perfil oficial Proyecto Los Grandes -->
+                        <div class="w-full bg-brand-gray border border-white/10">
+                            <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" title="Proyecto Los Grandes en SoundCloud" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/1479945519&color=%23e60000&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+                        </div>
 
                         <!-- Track SoundCloud 1 -->
                         <div class="w-full bg-brand-gray border border-white/10">
@@ -478,6 +894,7 @@
             <div id="main-gallery" class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Javascript inyectará las imágenes aquí -->
             </div>
+        </div>
     </section>
 
     <!-- CONTACT / FOOTER SECTION (CSS Parallax) -->
@@ -498,7 +915,7 @@
         </div>
 
         <div class="relative z-20 max-w-4xl mx-auto px-6 text-center">
-            <h2 class="font-bebas text-7xl md:text-[8rem] leading-none mb-2 reveal">BOOKING</h2>
+            <h2 class="font-bebas text-7xl md:text-[12rem] leading-none mb-2 reveal" data-speed="-0.15">BOOKING</h2>
             <p class="font-inter font-bold tracking-[0.2em] uppercase text-sm md:text-lg mb-12 reveal delay-100">Lleva a Los Grandes a tu próximo evento</p>
             
             <div class="flex flex-col md:flex-row justify-center items-center gap-8 font-bebas text-3xl md:text-4xl tracking-wider reveal delay-200">
@@ -514,13 +931,16 @@
             </div>
 
             <div class="mt-16 reveal delay-300">
-                <a href="https://soundcloud.com/" target="_blank" class="inline-block bg-brand-dark text-white font-bebas text-2xl tracking-widest px-10 py-4 hover:bg-white hover:text-brand-red transition-all skew-box">
+                <a href="https://soundcloud.com/proy-losgdes" target="_blank" rel="noopener" class="inline-block bg-brand-dark text-white font-bebas text-2xl tracking-widest px-10 py-4 hover:bg-white hover:text-brand-red transition-all skew-box">
                     <span class="skew-text block">ESCUCHAR EN SOUNDCLOUD</span>
+                </a>
+                <a href="https://www.instagram.com/losgrandescuu/" target="_blank" rel="noopener" class="inline-block ml-0 md:ml-4 mt-4 md:mt-0 border-2 border-brand-dark text-brand-dark font-bebas text-2xl tracking-widest px-10 py-[14px] hover:bg-brand-dark hover:text-white transition-all skew-box">
+                    <span class="skew-text block">@LOSGRANDESCUU</span>
                 </a>
             </div>
             
             <div class="mt-20 font-inter text-xs font-bold tracking-widest uppercase text-brand-dark/60 reveal delay-300">
-                © 2024 LOS GRANDES. XCH INTERNATIONAL. LOCAL XIII. CHIHUAHUA, MX.
+                © 2026 PROYECTO LOS GRANDES. XCH INTERNATIONAL. LOCAL XIII. CHIHUAHUA, MX.
             </div>
         </div>
     </section>
@@ -531,7 +951,7 @@
         <div class="absolute inset-0 bg-black/90 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
         
         <!-- Modal Content -->
-        <div class="relative bg-brand-dark border border-brand-red w-full max-w-5xl max-h-[90vh] overflow-y-auto p-8 md:p-12 shadow-2xl flex flex-col md:flex-row gap-10 opacity-0 transform scale-95 transition-all duration-300" id="modal-content">
+        <div data-lenis-prevent class="relative bg-brand-dark border border-brand-red w-full max-w-5xl max-h-[90vh] overflow-y-auto p-8 md:p-12 shadow-2xl flex flex-col md:flex-row gap-10 opacity-0 transform scale-95 transition-all duration-300" id="modal-content">
             
             <button onclick="closeModal()" class="absolute top-4 right-4 text-white hover:text-brand-red transition-colors">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -559,7 +979,18 @@
             
         </div>
     </div>
-    <!-- ... (Todo el contenido HTML desde <nav> hasta <section id="contact"> y <div id="dj-modal">) ... -->
+
+    <!-- LIGHTBOX DE VIDEO -->
+    <div id="video-lightbox" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 md:p-10">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-sm" onclick="closeLightbox()"></div>
+        <div class="relative z-10 flex flex-col items-center max-w-full">
+            <video id="lightbox-video" class="max-h-[80vh] max-w-full bg-black border border-brand-red/40 shadow-2xl" controls playsinline></video>
+            <p id="lightbox-caption" class="mt-4 font-bebas text-2xl tracking-widest text-center"></p>
+        </div>
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 z-20 text-white hover:text-brand-red transition-colors" aria-label="Cerrar">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+    </div>
 
     <!-- Archivo JS externo -->
     <script src="script.js"></script>

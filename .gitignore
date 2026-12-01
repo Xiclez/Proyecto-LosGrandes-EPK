@@ -1,0 +1,6 @@
+# Material crudo (videos originales ~290 MB). Las versiones web están en assets/
+references/
+
+.vercel
+.DS_Store
+Thumbs.db

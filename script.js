@@ -98,9 +98,12 @@ function renderMainGallery() {
         }
 
         // Se inyecta item.url y la clase item.positionClass en la etiqueta img
+        // El wrapper .parallax-img es más alto que la tarjeta para que GSAP lo desplace sin dejar huecos
         html += `
             <div class="${spanClass} group relative overflow-hidden ${heightClass} reveal ${delayClass}">
-                <img src="${item.url}" alt="Galería Los Grandes" class="absolute inset-0 w-full h-full object-cover ${item.positionClass} group-hover:scale-110 transition-transform duration-700">
+                <div class="parallax-img absolute inset-x-0 -top-[12%] -bottom-[12%]">
+                    <img src="${item.url}" alt="Galería Los Grandes" loading="lazy" class="absolute inset-0 w-full h-full object-cover ${item.positionClass} group-hover:scale-110 transition-transform duration-700">
+                </div>
                 <div class="absolute inset-0 bg-brand-red mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
         `;
@@ -206,6 +209,7 @@ function openModal(djId) {
     }, 10);
     
     document.body.style.overflow = 'hidden'; // Evitar scroll de fondo
+    if (lenis) lenis.stop();
 }
 
 function closeModal() {
@@ -220,30 +224,326 @@ function closeModal() {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
         document.body.style.overflow = 'auto'; // Restaurar scroll
+        if (lenis) lenis.start();
     }, 300);
 }
 
-// Animaciones en Scroll
-document.addEventListener('DOMContentLoaded', () => {
-    renderMainGallery();
-    initScrollHints();
-    const reveals = document.querySelectorAll('.reveal');
+// --- REELS (clips en loop + lightbox con audio) ---
+// 'aspect' define la forma de la tarjeta.
+// Móvil (2 col): verticales en pares a 3:4 y horizontales a todo lo ancho.
+// Desktop (4 col): vertical = 2 filas, big = 2x2. El orden cierra la cuadrícula sin huecos.
+const reelItems = [
+    { id: "vld-1",        caption: "VIVA LA DANCE · CINEMEX · 02.10.26", aspect: "vertical" },
+    { id: "zulu-dxz",     caption: "ZULU · DAXIKLEZ · 24.10.26",         aspect: "wide" },
+    { id: "zulu-lasers",  caption: "ZULU · UNA NOCHE EN FAMILIA",        aspect: "wide" },
+    { id: "vld-2",        caption: "VIVA LA DANCE · CINEMEX · 02.10.26", aspect: "vertical" },
+    { id: "zulu-crowd",   caption: "ZULU · 24.10.26",                    aspect: "wide" },
+    { id: "live-cuu",     caption: "PROYECTO LOS GRANDES · EN VIVO",     aspect: "wide" },
+    { id: "vld-3",        caption: "VIVA LA DANCE · CINEMEX · 02.10.26", aspect: "vertical" },
+    { id: "zulu-v-stage", caption: "ZULU · ESCENARIO EN V · 24.10.26",   aspect: "big" },
+    { id: "vld-4",        caption: "VIVA LA DANCE · CINEMEX · 02.10.26", aspect: "vertical" }
+];
 
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const elementVisible = 100;
+function renderReels() {
+    const container = document.getElementById('reels-grid');
+    if (!container) return;
 
-        reveals.forEach((reveal) => {
-            const elementTop = reveal.getBoundingClientRect().top;
-            if (elementTop < windowHeight - elementVisible) {
-                reveal.classList.add('active');
+    const shapes = {
+        vertical: 'aspect-[3/4] md:aspect-auto md:row-span-2',
+        wide: 'col-span-2 md:col-span-1 aspect-video',
+        big: 'col-span-2 md:row-span-2 aspect-video'
+    };
+    container.innerHTML = reelItems.map((item, index) => {
+        const shape = shapes[item.aspect];
+        return `
+            <button type="button" onclick="openLightbox('${item.id}')" class="reel group relative overflow-hidden bg-brand-gray border border-white/10 hover:border-brand-red transition-colors text-left ${shape} reveal delay-${((index % 3) + 1) * 100}">
+                <video class="lazy-loop absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                       data-src="assets/video/${item.id}-preview.mp4" poster="assets/video/${item.id}.jpg"
+                       muted loop playsinline preload="none"></video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute top-2 right-2 md:top-3 md:right-3 w-8 h-8 md:w-9 md:h-9 rounded-full bg-brand-red/90 flex items-center justify-center md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                    <svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <p class="absolute bottom-0 left-0 right-0 p-2 md:p-3 text-[9px] md:text-xs font-bold tracking-wider md:tracking-widest uppercase leading-snug text-white">${item.caption}</p>
+            </button>
+        `;
+    }).join('');
+}
+
+// Los clips solo se descargan y reproducen mientras están en pantalla
+function initLazyLoops() {
+    const videos = document.querySelectorAll('video.lazy-loop');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) {
+                if (!target.src) target.src = target.dataset.src;
+                target.play().catch(() => {});
+            } else if (!target.paused) {
+                target.pause();
             }
         });
-    };
+    }, { rootMargin: '200px 0px' });
+    videos.forEach(v => observer.observe(v));
+}
 
-    // Event Listener para Scroll
+function openLightbox(id) {
+    const item = reelItems.find(r => r.id === id);
+    if (!item) return;
+    const box = document.getElementById('video-lightbox');
+    const video = document.getElementById('lightbox-video');
+    video.src = `assets/video/${item.id}.mp4`;
+    video.poster = `assets/video/${item.id}.jpg`;
+    document.getElementById('lightbox-caption').innerText = item.caption;
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    video.play().catch(() => {});
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+}
+
+function closeLightbox() {
+    const box = document.getElementById('video-lightbox');
+    const video = document.getElementById('lightbox-video');
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    box.classList.add('hidden');
+    box.classList.remove('flex');
+    document.body.style.overflow = 'auto';
+    if (lenis) lenis.start();
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('video-lightbox').classList.contains('hidden')) closeLightbox();
+    else if (!document.getElementById('dj-modal').classList.contains('hidden')) closeModal();
+});
+
+// --- YOUTUBE: miniatura primero, el iframe se carga al dar click ---
+function loadYouTube(facade, start = 0) {
+    const id = facade.dataset.yt;
+    facade.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}" title="${facade.dataset.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    facade.classList.remove('cursor-pointer');
+}
+
+function initYouTubeFacades() {
+    document.querySelectorAll('.yt-facade').forEach(facade => {
+        facade.addEventListener('click', () => {
+            if (!facade.querySelector('iframe')) loadYouTube(facade);
+        });
+    });
+    document.querySelectorAll('.yt-jump').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const facade = document.querySelector(`.yt-facade[data-yt="${btn.dataset.target}"]`);
+            if (facade) loadYouTube(facade, parseInt(btn.dataset.start, 10));
+        });
+    });
+}
+
+// --- ANIMACIONES (GSAP + ScrollTrigger + Lenis) ---
+let lenis = null;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Respaldo sin GSAP: el comportamiento original de .reveal
+function initBasicReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        reveals.forEach((reveal) => {
+            if (reveal.getBoundingClientRect().top < windowHeight - 100) reveal.classList.add('active');
+        });
+    };
     window.addEventListener('scroll', revealOnScroll);
-    
-    // Trigger inicial
     revealOnScroll();
+}
+
+function splitHeroTitle(el) {
+    // Cada palabra en su propia línea con overflow oculto; cada letra animable
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(word =>
+        `<span class="split-line">${[...word].map(c => `<span class="split-char">${c}</span>`).join('')}</span>`
+    ).join(' ');
+    return el.querySelectorAll('.split-char');
+}
+
+function initGsap() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Smooth scroll
+    if (window.Lenis) {
+        lenis = new Lenis({ lerp: 0.1 });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const hash = link.getAttribute('href');
+                const target = hash === '#' ? 0 : document.querySelector(hash);
+                if (target === null) return;
+                e.preventDefault();
+                lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+            });
+        });
+    }
+
+    // Reveals: se activa la clase .active en lotes (respeta las transiciones CSS existentes)
+    ScrollTrigger.batch('.reveal', {
+        start: 'top 88%',
+        once: true,
+        onEnter: batch => batch.forEach((el, i) => setTimeout(() => el.classList.add('active'), i * 90))
+    });
+
+    // Barra de progreso global
+    gsap.to('#scroll-progress', {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+    });
+
+    // HERO: entrada
+    const heroVideo = document.getElementById('hero-video');
+    if (heroVideo) {
+        heroVideo.play().catch(() => {});
+    }
+    const chars = splitHeroTitle(document.getElementById('hero-title'));
+    gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from('.hero-kicker', { y: 30, opacity: 0, duration: 1 })
+        .from(chars, { yPercent: 115, rotate: 8, duration: 1.2, stagger: 0.035 }, '-=0.7')
+        .from('.hero-tag', { scaleX: 0, transformOrigin: 'left center', duration: 0.9 }, '-=0.6')
+        .from('.hero-release', { y: 20, opacity: 0, duration: 0.8 }, '-=0.4')
+        .from('.hero-bottom', { opacity: 0, duration: 1 }, '-=0.6');
+
+    // HERO: parallax al salir
+    gsap.to('#hero-media', {
+        yPercent: 18, scale: 1.08, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('#hero-content', {
+        yPercent: -35, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+
+    // Parallax genérico: data-speed (negativo sube, positivo baja)
+    gsap.utils.toArray('[data-speed]').forEach(el => {
+        const speed = parseFloat(el.dataset.speed);
+        gsap.to(el, {
+            y: () => speed * 200, ease: 'none',
+            scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
+        });
+    });
+
+    // Galería: imágenes desplazándose dentro de su marco
+    gsap.utils.toArray('.parallax-img').forEach(el => {
+        gsap.fromTo(el, { yPercent: -8 }, {
+            yPercent: 8, ease: 'none',
+            scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+    });
+
+    // Ticker: corre solo y acelera / invierte según el scroll
+    const marquee = gsap.to('#marquee', { xPercent: -50, ease: 'none', duration: 30, repeat: -1 });
+    ScrollTrigger.create({
+        onUpdate: self => {
+            const boost = gsap.utils.clamp(1, 6, Math.abs(self.getVelocity()) / 300);
+            gsap.to(marquee, { timeScale: self.direction * boost, duration: 0.3, overwrite: true });
+            gsap.to(marquee, { timeScale: self.direction, duration: 1.2, delay: 0.3 });
+        }
+    });
+
+    // Contadores
+    gsap.utils.toArray('[data-count]').forEach(el => {
+        const end = parseInt(el.dataset.count, 10);
+        const from = end > 1000 ? end - 25 : 0;
+        const obj = { v: from };
+        el.textContent = from;
+        gsap.to(obj, {
+            v: end, duration: 1.8, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+            onUpdate: () => { el.textContent = Math.round(obj.v); }
+        });
+    });
+
+    // Releases: los vinilos salen de la funda y giran con el scroll
+    gsap.utils.toArray('.release').forEach(release => {
+        const wrap = release.querySelector('.vinyl-wrap');
+        const vinyl = release.querySelector('.vinyl');
+        gsap.fromTo(wrap, { xPercent: -30 }, {
+            xPercent: 0, ease: 'power2.out',
+            scrollTrigger: { trigger: release, start: 'top 85%', end: 'top 35%', scrub: 1 }
+        });
+        gsap.to(vinyl, {
+            rotation: 540, ease: 'none',
+            scrollTrigger: { trigger: release, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
+        });
+    });
+
+    // Temporada 2026: scroll horizontal fijado (solo desktop)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+        const section = document.getElementById('temporada');
+        const track = document.getElementById('season-track');
+        const distance = () => track.scrollWidth - window.innerWidth;
+
+        // Dentro del scroll horizontal los paneles se muestran por el propio movimiento
+        track.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+
+        const scrollTween = gsap.to(track, {
+            x: () => -distance(), ease: 'none',
+            scrollTrigger: {
+                trigger: section, start: 'top top', end: () => '+=' + distance(),
+                pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1
+            }
+        });
+        gsap.to('#season-progress', {
+            scaleX: 1, ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + distance(), scrub: true }
+        });
+        gsap.to('.season-year', {
+            xPercent: -25, ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + distance(), scrub: true }
+        });
+        // Imágenes con parallax interno mientras el carril avanza
+        track.querySelectorAll('.season-img').forEach(img => {
+            gsap.fromTo(img, { xPercent: -8 }, {
+                xPercent: 8, ease: 'none',
+                scrollTrigger: { trigger: img.parentElement, containerAnimation: scrollTween, start: 'left right', end: 'right left', scrub: true }
+            });
+        });
+    });
+
+    // Tarjetas de DJs: inclinación 3D siguiendo el cursor
+    if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('#djs .group').forEach(card => {
+            const img = card.querySelector('img');
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                gsap.to(img, { xPercent: -x * 6, yPercent: -y * 6, duration: 0.6, ease: 'power2.out' });
+            });
+            card.addEventListener('mouseleave', () => gsap.to(img, { xPercent: 0, yPercent: 0, duration: 0.8 }));
+        });
+    }
+
+    // Recalcular posiciones cuando terminan de cargar imágenes y fuentes
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+// Inicialización (scripts con defer: GSAP ya está cargado cuando corre esto)
+document.addEventListener('DOMContentLoaded', () => {
+    renderMainGallery();
+    renderReels();
+    initScrollHints();
+    initLazyLoops();
+    initYouTubeFacades();
+
+    if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        initGsap();
+    } else {
+        initBasicReveal();
+        const heroVideo = document.getElementById('hero-video');
+        if (heroVideo && !prefersReducedMotion) {
+            heroVideo.play().catch(() => {});
+        }
+    }
 });
